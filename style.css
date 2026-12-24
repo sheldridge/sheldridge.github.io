@@ -1,89 +1,133 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
 
 body {
-    font-family: 'Nunito Sans', sans-serif;
-    padding: 20px;
-    background-color: #ebfffa;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.6;
+  color: #000;
+  background: #fff;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 42rem);
+  column-gap: 4rem;
 }
 
-.container {
-    display: grid;
-    grid-template-columns: 150px 500px 200px;
-    grid-template-rows: auto auto auto;
-    
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    color:#001b15
+a {
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-a:link {
-  color: #008163; /* Blue */
+a:hover,
+a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-a:visited {
-  color: #006b52; /* Purple */
+a:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
 }
 
-.box {
-    background-color: rgb(241, 255, 248);
-    border: 2px solid #002930;
-    border-radius: 5px;
-    padding: 20px;
-    
-    justify-content: center;
-    text-align: left;
+/* left column */
+
+.name {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 2rem;
 }
 
-.box-top-left {
-    grid-column: 2;
-    grid-row: 1;
- 
+.name a {
+  font-weight: 400;
 }
 
-.box-bottom-left {
-    grid-column: 2;
-    grid-row: 2;
-
+nav ul {
+  list-style: none;
 }
 
-.box-bottomer-left {
-    grid-column: 2;
-    grid-row: 3;
-
+nav li {
+  margin-bottom: 0.5rem;
 }
 
-.box-teaching {
-    grid-column: 3;
-    grid-row: 1;
+/* main column */
 
+main {
+  overflow-wrap: break-word;
 }
 
-.box-right {
-    grid-column: 1;
-    grid-row: 1 ;
+main h1,
+main h2,
+main h3 {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+main h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+main h2 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 1rem;
+}
+
+main h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+main p,
+main li {
+  margin-bottom: 1rem;
+}
+
+main ul,
+main ol {
+  padding-left: 1.5rem;
+}
+
+main img {
+  display: block;
+  width: 20rem;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 45rem) {
+  body {
+    display: block;
+    padding: 1.25rem;
+  }
+
+  header {
+    margin-bottom: 2rem;
+  }
+
+  .name {
+    margin-bottom: 0.75rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+}
+
+/* so the cv prints without the menu */
+@media print {
+  body {
+    display: block;
     padding: 0;
-    overflow: hidden;
-    align-items: flex-start;
-    justify-content:center;
-    height: fit-content;
-    width: fit-content;
-    justify-self:end;
-}
+  }
 
-.box-right img {
-    width: 120px;  /* Fixed square size */
-    height: 120px;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-
-ul {
-    padding-left: 15px;
+  nav {
+    display: none;
+  }
 }

@@ -1,0 +1,9 @@
+title: Summer Eldridge
+description: Math PhD student at the CUNY Graduate Center, working in geometry and topology.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - netlify.toml
+  - vendor
+  - content/former-classes.md
