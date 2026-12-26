@@ -93,10 +93,33 @@ main ol {
 
 main img {
   display: block;
-  width: 20rem;
+  width: 14rem;
   max-width: 100%;
   height: auto;
   margin-bottom: 1.5rem;
+}
+
+/* home page: photo on the left, bio to the right of it */
+
+@media (min-width: 60.01rem) {
+  .home {
+    grid-template-columns: 12rem minmax(0, 50rem);
+  }
+
+  .home main {
+    display: flow-root;
+    padding-left: 16rem;
+  }
+
+  .home main img {
+    float: left;
+    width: 14rem;
+    margin: 0.3rem 0 0 -16rem;
+  }
+
+  .home main p:has(> img:only-child) {
+    margin: 0;
+  }
 }
 
 @media (max-width: 45rem) {

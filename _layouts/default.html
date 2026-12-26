@@ -7,7 +7,7 @@
   <meta name="description" content="{{ site.description }}">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body{% if page.url == "/" %} class="home"{% endif %}>
   <header>
     {% if page.url == "/" %}<h1 class="name"><a href="./">summer eldridge</a></h1>
     {% else %}<p class="name"><a href="./">summer eldridge</a></p>{% endif %}
