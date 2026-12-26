@@ -1,0 +1,14 @@
+---
+import { pages } from "../lib/content.js";
+const { current } = Astro.props;
+---
+
+<nav aria-label="Main">
+  <ul>
+    {pages.map((p) => (
+      <li>
+        <a href={p.url} aria-current={p.slug === current ? "page" : undefined}>{p.title}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

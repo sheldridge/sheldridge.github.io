@@ -1,0 +1,15 @@
+---
+// Every other file in /content becomes a page here: papers, talks, cv, ...
+import Layout from "../layouts/Layout.astro";
+import { pages, getContent } from "../lib/content.js";
+
+export function getStaticPaths() {
+  return pages
+    .filter((p) => !["home", "teaching"].includes(p.slug))
+    .map((p) => ({ params: { page: p.slug } }));
+}
+
+const page = getContent(Astro.params.page);
+---
+
+<Layout page={page}><page.Content /></Layout>

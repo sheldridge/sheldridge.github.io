@@ -1,8 +1,6 @@
 ---
-layout: default
 title: cv
 order: 5
-permalink: /cv.html
 ---
 
 <!--

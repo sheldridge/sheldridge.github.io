@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getContent } from "../lib/content.js";
+const page = getContent("teaching");
+const former = getContent("former-classes");
+---
+
+<Layout page={page}>
+  <page.Content />
+  {former?.filled && (
+    <>
+      <h2>former classes</h2>
+      <former.Content />
+    </>
+  )}
+</Layout>

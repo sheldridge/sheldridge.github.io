@@ -1,0 +1,31 @@
+---
+import "../style.css";
+import Menu from "../components/Menu.astro";
+
+const { page } = Astro.props;
+const isHome = page.slug === "home";
+const Name = isHome ? "h1" : "p";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{isHome ? "Summer Eldridge" : `${page.title} - Summer Eldridge`}</title>
+    <meta
+      name="description"
+      content="Math PhD student at the CUNY Graduate Center, working in geometry and topology."
+    />
+  </head>
+  <body class:list={{ home: isHome }}>
+    <header>
+      <Name class="name"><a href="/">summer eldridge</a></Name>
+      <Menu current={page.slug} />
+    </header>
+    <main>
+      {!isHome && <h1>{page.title}</h1>}
+      <slot />
+    </main>
+  </body>
+</html>

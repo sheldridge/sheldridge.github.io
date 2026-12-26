@@ -1,0 +1,7 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getContent } from "../lib/content.js";
+const page = getContent("home");
+---
+
+<Layout page={page}><page.Content /></Layout>

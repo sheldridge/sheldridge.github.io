@@ -1,8 +1,6 @@
 ---
-layout: default
 title: papers
 order: 3
-permalink: /papers.html
 ---
 
 - [A Cellular Representation of the Potts Lattice Higgs Model](https://arxiv.org/abs/2602.22199) with Malin P. Forsström, Benjamin Schweinhart, preprint
